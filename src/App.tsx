@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowDown,
@@ -141,16 +141,42 @@ function ProjectDialog({
   project: Project | null
   onClose: () => void
 }) {
+  const dialogRef = useRef<HTMLElement>(null)
+
   useEffect(() => {
     if (!project) return
+    const previouslyFocused = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null
+    const focusable = Array.from(
+      dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ) ?? [],
+    )
+    focusable[0]?.focus()
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab' || focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', handleKeyDown)
     document.body.classList.add('dialog-open')
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
       document.body.classList.remove('dialog-open')
+      previouslyFocused?.focus()
     }
   }, [project, onClose])
 
@@ -168,6 +194,7 @@ function ProjectDialog({
           exit={{ opacity: 0 }}
         >
           <motion.section
+            ref={dialogRef}
             className="project-dialog"
             role="dialog"
             aria-modal="true"
