@@ -1,0 +1,22 @@
+RESUME STARTER — EDIT BEFORE SHARING
+
+Your Name
+Software Engineer | Your City, Country
+hello@example.com | GitHub: https://github.com/ | LinkedIn: https://linkedin.com/
+
+SUMMARY
+Add a short, accurate professional summary.
+
+EXPERIENCE
+Role — Organization (dates)
+Add your responsibilities and verified outcomes.
+
+EDUCATION
+Qualification — Institution (graduation year)
+Add relevant coursework or academic achievements.
+
+SKILLS
+Edit the skills shown on your portfolio to reflect your current experience.
+
+PROJECTS
+Add your real projects, links, technologies, and contributions.
